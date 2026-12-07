@@ -1,0 +1,15 @@
+NOTICE
+
+This repository contains build scripts, configuration and documentation for a
+hardened build of the Linux kernel.
+
+- The Linux kernel source code is licensed under GPL-2.0 (see the COPYING file
+  in the kernel source tree). Any kernel binary distributed from this build is
+  a derivative work of GPL-2.0 code and must comply with GPL-2.0 (source
+  availability, notices).
+- The scripts, configuration deltas and documentation authored in this
+  repository are licensed under the MIT License (see LICENSE).
+
+The upstream source used was linux-7.0.14.tar.xz from
+https://cdn.kernel.org/pub/linux/kernel/v7.x/ with SHA-256
+de9999b784d2293f00d39c62d8f92a08ab8a54bc4e80ffd250a0c09cb07a0f98.

@@ -1,0 +1,8 @@
+linux-*.tar.xz
+linux-*/
+ktest/
+*.log
+*.o
+*.ko
+vmlinux
+bzImage
