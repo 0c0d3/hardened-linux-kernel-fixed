@@ -6,3 +6,4 @@ ktest/
 *.ko
 vmlinux
 bzImage
+!tests/qemu-boot-and-trinity-session.log

@@ -1,0 +1,808 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+BEFCADD0+BEF0ADD0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c[?7l[2J[    0.000000] Linux version 7.0.14-hardened (builder@buildhost) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Mon Dec  7 11:30:03 -03 2026
+[    0.000000] Command line: console=ttyS0 panic=-1 oops=panic
+[    0.000000] KERNEL supported cpus:
+[    0.000000]   Intel GenuineIntel
+[    0.000000]   AMD AuthenticAMD
+[    0.000000]   Hygon HygonGenuine
+[    0.000000]   Centaur CentaurHauls
+[    0.000000]   zhaoxin   Shanghai  
+[    0.000000] x86/CPU: Model not found in latest microcode list
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bffdffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x00000000bffe0000-0x00000000bfffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000c0000000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000013fffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 375462157 cycles
+[    0.000004] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000008] tsc: Detected 2194.916 MHz processor
+[    0.001438] last_pfn = 0x140000 max_arch_pfn = 0x400000000
+[    0.001486] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.001490] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.001543] last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+[    0.011095] found SMP MP-table at [mem 0x000f5480-0x000f548f]
+[    0.011605] RAMDISK: [mem 0xbfda3000-0xbffdffff]
+[    0.011613] ACPI: Early table checksum verification disabled
+[    0.011618] ACPI: RSDP 0x00000000000F5270 000014 (v00 BOCHS )
+[    0.011624] ACPI: RSDT 0x00000000BFFE1D69 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011631] ACPI: FACP 0x00000000BFFE1C05 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011639] ACPI: DSDT 0x00000000BFFE0040 001BC5 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011644] ACPI: FACS 0x00000000BFFE0000 000040
+[    0.011649] ACPI: APIC 0x00000000BFFE1C79 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011653] ACPI: HPET 0x00000000BFFE1D09 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011658] ACPI: WAET 0x00000000BFFE1D41 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011662] ACPI: Reserving FACP table memory at [mem 0xbffe1c05-0xbffe1c78]
+[    0.011664] ACPI: Reserving DSDT table memory at [mem 0xbffe0040-0xbffe1c04]
+[    0.011665] ACPI: Reserving FACS table memory at [mem 0xbffe0000-0xbffe003f]
+[    0.011666] ACPI: Reserving APIC table memory at [mem 0xbffe1c79-0xbffe1d08]
+[    0.011667] ACPI: Reserving HPET table memory at [mem 0xbffe1d09-0xbffe1d40]
+[    0.011668] ACPI: Reserving WAET table memory at [mem 0xbffe1d41-0xbffe1d68]
+[    0.012565] No NUMA configuration found
+[    0.012567] Faking a node at [mem 0x0000000000000000-0x000000013fffffff]
+[    0.012578] NODE_DATA(0) allocated [mem 0x13ffd2280-0x13fffcfff]
+[    0.013955] ACPI: PM-Timer IO Port: 0x608
+[    0.013977] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.014029] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.014034] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.014037] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.014038] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.014040] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.014041] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.014047] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.014049] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.014057] CPU topo: Max. logical packages:   1
+[    0.014058] CPU topo: Max. logical nodes:      1
+[    0.014059] CPU topo: Num. nodes per package:  1
+[    0.014062] CPU topo: Max. logical dies:       1
+[    0.014062] CPU topo: Max. dies per package:   1
+[    0.014068] CPU topo: Max. threads per core:   1
+[    0.014069] CPU topo: Num. cores per package:     4
+[    0.014070] CPU topo: Num. threads per package:   4
+[    0.014071] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.014091] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.014108] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.014110] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.014111] PM: hibernation: Registered nosave memory: [mem 0xbffe0000-0xffffffff]
+[    0.014113] [gap 0xc0000000-0xfeffbfff] available for PCI devices
+[    0.014115] Booting paravirtualized kernel on KVM
+[    0.014117] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.014151] Zone ranges:
+[    0.014163]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.014165]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.014167]   Normal   [mem 0x0000000100000000-0x000000013fffffff]
+[    0.014169]   Device   empty
+[    0.014170] Movable zone start for each node
+[    0.014184] Early memory node ranges
+[    0.014185]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.014186]   node   0: [mem 0x0000000000100000-0x00000000bffdffff]
+[    0.014188]   node   0: [mem 0x0000000100000000-0x000000013fffffff]
+[    0.014189] Initmem setup node 0 [mem 0x0000000000001000-0x000000013fffffff]
+[    0.014378] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.014395] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.025533] On node 0, zone Normal: 32 pages in unavailable ranges
+[    0.025554] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.026006] percpu: Embedded 84 pages/cpu s221184 r8192 d114688 u524288
+[    0.026049] kvm-guest: PV spinlocks disabled, no host support
+[    0.026050] Kernel command line: console=ttyS0 panic=-1 oops=panic
+[    0.026110] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.026786] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.027080] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.027190] software IO TLB: area num 4.
+[    0.049788] Fallback order for Node 0: 0 
+[    0.049795] Built 1 zonelists, mobility grouping on.  Total pages: 1048446
+[    0.049797] Policy zone: Normal
+[    0.049810] mem auto-init: stack:all(zero), heap alloc:on, heap free:on
+[    0.049811] mem auto-init: clearing system memory may take some time...
+[    4.989019] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    4.989272] Kernel/User page tables isolation: enabled
+[    5.006808] ftrace: allocating 59634 entries in 236 pages
+[    5.006814] ftrace: allocated 236 pages with 5 groups
+[    5.008122] Dynamic Preempt: lazy
+[    5.008451] rcu: Preemptible hierarchical RCU implementation.
+[    5.008453] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.
+[    5.008456] 	Trampoline variant of Tasks RCU enabled.
+[    5.008457] 	Rude variant of Tasks RCU enabled.
+[    5.008458] 	Tracing variant of Tasks RCU enabled.
+[    5.008459] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    5.008461] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    5.008491] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    5.008494] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    5.016688] NR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16
+[    5.017049] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    5.053297] Console: colour VGA+ 80x25
+[    5.053426] printk: legacy console [ttyS0] enabled
+[    5.329298] ACPI: Core revision 20251212
+[    5.331268] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    5.334756] APIC: Switch to symmetric I/O mode setup
+[    5.337070] x2apic enabled
+[    5.338448] APIC: Switched APIC routing to: physical x2apic
+[    5.342049] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    5.344273] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x1fa3704c1a9, max_idle_ns: 440795296692 ns
+[    5.348092] Calibrating delay loop (skipped) preset value.. 4389.83 BogoMIPS (lpj=2194916)
+[    5.349337] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    5.350090] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    5.351102] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    5.352090] Speculative Store Bypass: Vulnerable
+[    5.353091] Spectre V2 : Mitigation: Retpolines
+[    5.355089] ITS: Mitigation: Aligned branch/return thunks
+[    5.356090] MDS: Vulnerable: Clear CPU buffers attempted, no microcode
+[    5.357090] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    5.358090] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    5.359092] active return thunk: its_return_thunk
+[    5.360093] x86/fpu: x87 FPU will use FXSAVE
+[    5.394184] Freeing SMP alternatives memory: 52K
+[    5.395099] pid_max: default: 32768 minimum: 301
+[    5.397392] landlock: Up and running.
+[    5.398089] Yama: becoming mindful.
+[    5.400100] AppArmor: AppArmor initialized
+[    5.401290] LSM support for eBPF active
+[    5.402445] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    5.403091] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    5.404297] VFS: Finished mounting rootfs on nullfs
+[    5.508827] smpboot: CPU0: Intel QEMU Virtual CPU version 2.5+ (family: 0xf, model: 0x6b, stepping: 0x1)
+[    5.509475] Performance Events: unsupported Netburst CPU model 107 no PMU driver, software events only.
+[    5.510135] signal: max sigframe size: 1440
+[    5.511148] rcu: Hierarchical SRCU implementation.
+[    5.512095] rcu: 	Max phase no-delay instances is 400.
+[    5.513182] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    5.521896] NMI watchdog: Perf NMI watchdog permanently disabled
+[    5.522209] smp: Bringing up secondary CPUs ...
+[    5.524219] smpboot: x86: Booting SMP configuration:
+[    5.525095] .... node  #0, CPUs:      #1 #2 #3
+[    5.531195] smp: Brought up 1 node, 4 CPUs
+[    5.533097] smpboot: Total of 4 processors activated (17559.32 BogoMIPS)
+[    5.534569] Memory: 3363384K/4193784K available (22553K kernel code, 4920K rwdata, 8964K rodata, 5284K init, 5904K bss, 822468K reserved, 0K cma-reserved)
+[    5.536488] devtmpfs: initialized
+[    5.537205] x86/mm: Memory block size: 128MB
+[    5.540116] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    5.541105] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    5.542103] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    5.544403] PM: RTC time: 14:52:47, date: 2026-12-07
+[    5.546298] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    5.547248] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    5.548096] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    5.549096] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    5.550102] audit: initializing netlink subsys (disabled)
+[    5.551163] audit: type=2000 audit(1796655167.972:1): state=initialized audit_enabled=0 res=1
+[    5.551296] thermal_sys: Registered thermal governor 'fair_share'
+[    5.552096] thermal_sys: Registered thermal governor 'bang_bang'
+[    5.553092] thermal_sys: Registered thermal governor 'step_wise'
+[    5.554091] thermal_sys: Registered thermal governor 'user_space'
+[    5.555090] thermal_sys: Registered thermal governor 'power_allocator'
+[    5.556115] cpuidle: using governor ladder
+[    5.558099] cpuidle: using governor menu
+[    5.559262] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    5.561213] PCI: Using configuration type 1 for base access
+[    5.562183] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    5.567726] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    5.572106] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    5.583320] ACPI: Added _OSI(Module Device)
+[    5.584093] ACPI: Added _OSI(Processor Device)
+[    5.585091] ACPI: Added _OSI(Processor Aggregator Device)
+[    5.589042] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    5.593130] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    5.598635] ACPI: Interpreter enabled
+[    5.601168] ACPI: PM: (supports S0 S3 S4 S5)
+[    5.605099] ACPI: Using IOAPIC for interrupt routing
+[    5.609323] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    5.616094] PCI: Using E820 reservations for host bridge windows
+[    5.621479] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    5.632241] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    5.636101] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    5.641096] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    5.646112] acpi PNP0A03:00: _OSC: platform retains control of PCIe features (AE_ERROR)
+[    5.650125] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    5.656262] acpiphp: Slot [3] registered
+[    5.659150] acpiphp: Slot [4] registered
+[    5.661148] acpiphp: Slot [5] registered
+[    5.663148] acpiphp: Slot [6] registered
+[    5.665145] acpiphp: Slot [7] registered
+[    5.667148] acpiphp: Slot [8] registered
+[    5.669156] acpiphp: Slot [9] registered
+[    5.671142] acpiphp: Slot [10] registered
+[    5.673140] acpiphp: Slot [11] registered
+[    5.675140] acpiphp: Slot [12] registered
+[    5.677157] acpiphp: Slot [13] registered
+[    5.678145] acpiphp: Slot [14] registered
+[    5.680135] acpiphp: Slot [15] registered
+[    5.682134] acpiphp: Slot [16] registered
+[    5.684145] acpiphp: Slot [17] registered
+[    5.685141] acpiphp: Slot [18] registered
+[    5.687133] acpiphp: Slot [19] registered
+[    5.688131] acpiphp: Slot [20] registered
+[    5.690133] acpiphp: Slot [21] registered
+[    5.691138] acpiphp: Slot [22] registered
+[    5.693132] acpiphp: Slot [23] registered
+[    5.694124] acpiphp: Slot [24] registered
+[    5.696129] acpiphp: Slot [25] registered
+[    5.697105] acpiphp: Slot [26] registered
+[    5.699140] acpiphp: Slot [27] registered
+[    5.701141] acpiphp: Slot [28] registered
+[    5.702140] acpiphp: Slot [29] registered
+[    5.704130] acpiphp: Slot [30] registered
+[    5.705127] acpiphp: Slot [31] registered
+[    5.707125] PCI host bridge to bus 0000:00
+[    5.708099] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    5.711091] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    5.713091] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    5.716091] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    5.719091] pci_bus 0000:00: root bus resource [mem 0x140000000-0x1bfffffff window]
+[    5.722092] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    5.724216] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    5.727919] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    5.732493] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    5.737053] pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]
+[    5.739089] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    5.742091] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    5.744094] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    5.747091] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    5.749113] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    5.753164] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    5.756115] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    5.759700] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    5.778173] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    5.780137] pci 0000:00:02.0: BAR 2 [mem 0xfebb0000-0xfebb0fff]
+[    5.783211] pci 0000:00:02.0: ROM [mem 0xfeba0000-0xfebaffff pref]
+[    5.785337] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    5.789773] pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[    5.794114] pci 0000:00:03.0: BAR 0 [mem 0xfeb80000-0xfeb9ffff]
+[    5.796138] pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+[    5.798201] pci 0000:00:03.0: ROM [mem 0xfeb00000-0xfeb7ffff pref]
+[    5.814572] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    5.816357] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    5.819324] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    5.821333] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    5.824127] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    5.828162] iommu: Default domain type: Translated
+[    5.830091] iommu: DMA domain TLB invalidation policy: lazy mode
+[    5.832638] SCSI subsystem initialized
+[    5.834164] ACPI: bus type USB registered
+[    5.836161] usbcore: registered new interface driver usbfs
+[    5.838109] usbcore: registered new interface driver hub
+[    5.840109] usbcore: registered new device driver usb
+[    5.842140] pps_core: LinuxPPS API ver. 1 registered
+[    5.844090] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    5.847113] PTP clock support registered
+[    5.850107] EDAC MC: Ver: 3.0.0
+[    5.852454] NetLabel: Initializing
+[    5.853090] NetLabel:  domain hash size = 128
+[    5.855090] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    5.857124] NetLabel:  unlabeled traffic allowed by default
+[    5.860113] mctp: management component transport protocol core
+[    5.862090] NET: Registered PF_MCTP protocol family
+[    5.864123] PCI: Using ACPI for IRQ routing
+[    5.865372] e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+[    5.868092] e820: register RAM buffer resource [mem 0xbffe0000-0xbfffffff]
+[    5.871142] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    5.872086] pci 0000:00:02.0: vgaarb: bridge control possible
+[    5.872086] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    5.878091] vgaarb: loaded
+[    5.879158] hpet: 3 channels of 0 reserved for per-cpu timers
+[    5.881120] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    5.883090] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    7.966150] clocksource: Switched to clocksource kvm-clock
+[    7.969281] VFS: Disk quotas dquot_6.6.0
+[    7.970823] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    7.974095] AppArmor: AppArmor Filesystem Enabled
+[    7.975893] pnp: PnP ACPI init
+[    7.977576] pnp: PnP ACPI: found 6 devices
+[    7.988240] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    7.991845] NET: Registered PF_INET protocol family
+[    7.993820] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    7.997860] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    8.000968] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    8.003702] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    8.006748] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    8.010175] TCP: Hash tables configured (established 32768 bind 32768)
+[    8.012601] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    8.015504] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    8.018119] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    8.020991] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    8.023221] NET: Registered PF_XDP protocol family
+[    8.025056] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    8.027332] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    8.029586] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    8.032135] pci_bus 0000:00: resource 7 [mem 0xc0000000-0xfebfffff window]
+[    8.034569] pci_bus 0000:00: resource 8 [mem 0x140000000-0x1bfffffff window]
+[    8.037200] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    8.039274] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    8.041481] PCI: CLS 0 bytes, default 64
+[    8.042948] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    8.043324] Trying to unpack rootfs image as initramfs...
+[    8.045393] software IO TLB: mapped [mem 0x00000000bbda3000-0x00000000bfda3000] (64MB)
+[    8.045472] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fa3704c1a9, max_idle_ns: 440795296692 ns
+[    8.056810] Initialise system trusted keyrings
+[    8.058472] Key type blacklist registered
+[    8.060235] workingset: timestamp_bits=36 max_order=20 bucket_order=0
+[    8.065726] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    8.068931] fuse: init (API version 7.45)
+[    8.071057] integrity: Platform Keyring initialized
+[    8.072824] integrity: Machine keyring initialized
+[    8.090865] Key type asymmetric registered
+[    8.092386] Asymmetric key parser 'x509' registered
+[    8.094402] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    8.097407] io scheduler mq-deadline registered
+[    8.101071] ledtrig-cpu: registered to indicate activity on CPUs
+[    8.103604] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    8.106269] ACPI: button: Power Button [PWRF]
+[    8.109700] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    8.129227] Freeing initrd memory: 2292K
+[    8.146534] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    8.154052] Linux agpgart interface v0.103
+[    8.155763] ACPI: bus type drm_connector registered
+[    8.161594] loop: module loaded
+[    8.164764] scsi host0: ata_piix
+[    8.166472] scsi host1: ata_piix
+[    8.167737] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc040 irq 14 lpm-pol 0
+[    8.170401] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc048 irq 15 lpm-pol 0
+[    8.173447] tun: Universal TUN/TAP device driver, 1.6
+[    8.175723] PPP generic driver version 2.4.2
+[    8.177748] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    8.182302] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    8.184188] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    8.186413] mousedev: PS/2 mouse device common for all mice
+[    8.189282] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    8.192567] rtc_cmos 00:05: RTC can wake from S4
+[    8.195879] rtc_cmos 00:05: registered as rtc0
+[    8.197728] rtc_cmos 00:05: setting system clock to 2026-12-07T14:52:50 UTC (1796655170)
+[    8.200892] rtc_cmos 00:05: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    8.203696] i2c_dev: i2c /dev entries driver
+[    8.205331] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    8.209704] device-mapper: uevent: version 1.0.3
+[    8.211655] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    8.215046] intel_pstate: CPU model not supported
+[    8.216868] drop_monitor: Initializing network drop monitor service
+[    8.219547] NET: Registered PF_INET6 protocol family
+[    8.222291] Segment Routing with IPv6
+[    8.223838] In-situ OAM (IOAM) with IPv6
+[    8.225407] NET: Registered PF_PACKET protocol family
+[    8.227491] Key type dns_resolver registered
+[    8.229965] IPI shorthand broadcast: enabled
+[    8.234429] sched_clock: Marking stable (7909004786, 325023244)->(8314993693, -80965663)
+[    8.237906] registered taskstats version 1
+[    8.239936] Loading compiled-in X.509 certificates
+[    8.242815] Loaded X.509 cert 'Build time autogenerated kernel key: 5664043d772a972032c98f146a4052077790cf3c'
+[    8.253675] Demotion targets for Node 0: null
+[    8.255557] Key type .fscrypt registered
+[    8.257019] Key type fscrypt-provisioning registered
+[    8.258989] Key type big_key registered
+[    8.262169] Key type encrypted registered
+[    8.263608] AppArmor: AppArmor sha256 policy hashing enabled
+[    8.265668] ima: No TPM chip found, activating TPM-bypass!
+[    8.267674] Loading compiled-in module X.509 certificates
+[    8.270392] Loaded X.509 cert 'Build time autogenerated kernel key: 5664043d772a972032c98f146a4052077790cf3c'
+[    8.273961] ima: Allocated hash algorithm: sha256
+[    8.275807] ima: No architecture policies found
+[    8.277521] evm: Initialising EVM extended attributes:
+[    8.279412] evm: security.selinux
+[    8.280737] evm: security.SMACK64
+[    8.281926] evm: security.SMACK64EXEC
+[    8.283258] evm: security.SMACK64TRANSMUTE
+[    8.284814] evm: security.SMACK64MMAP
+[    8.286191] evm: security.apparmor
+[    8.287504] evm: security.ima
+[    8.288668] evm: security.capability
+[    8.290044] evm: HMAC attrs: 0x1
+[    8.291720] PM:   Magic number: 6:387:889
+[    8.293593] RAS: Correctable Errors collector initialized.
+[    8.295766] clk: Disabling unused clocks
+[    8.297240] PM: genpd: Disabling unused power domains
+[    8.327611] ata2: found unknown device (class 0)
+[    8.332194] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    8.339513] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    8.366427] sr 1:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    8.386462] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    8.398729] sr 1:0:0:0: Attached scsi generic sg0 type 5
+[    8.405756] Freeing unused decrypted memory: 2028K
+[    8.409843] Freeing unused kernel image (initmem) memory: 5284K
+[    8.412528] Write protecting the kernel read-only data: 34816k
+[    8.416834] Freeing unused kernel image (text/rodata gap) memory: 2020K
+[    8.420588] Freeing unused kernel image (rodata/data gap) memory: 1276K
+[    8.495299] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    8.496948] x86/mm: Checking user space page tables
+[    8.554489] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    8.556107] Run /init as init process
+=== KTEST START ===
+Linux (none) 7.0.14-hardened #3 SMP PREEMPT_DYNAMIC Mon Dec  7 11:30:03 -03 2026 x86_64 GNU/Linux
+console=ttyS0 panic=-1 oops=panic
+=== LOCKDOWN ===
+[none] integrity confidentiality
+=== MITIGACIONES CPU ===
+gather_data_sampling: Not affected
+ghostwrite: Not affected
+indirect_target_selection: Mitigation: Aligned branch/return thunks
+itlb_multihit: KVM: Mitigation: VMX unsupported
+l1tf: Mitigation: PTE Inversion
+mds: Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+meltdown: Mitigation: PTI
+mmio_stale_data: Not affected
+old_microcode: Not affected
+reg_file_data_sampling: Not affected
+retbleed: Not affected
+spec_rstack_overflow: Not affected
+spec_store_bypass: Vulnerable
+spectre_v1: Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+spectre_v2: Mitigation: Retpolines; STIBP: disabled; RSB filling; PBRSB-eIBRS: Not affected; BHI: Retpoline
+srbds: Not affected
+tsa: Not affected
+tsx_async_abort: Not affected
+vmscape: Not affected
+=== ASLR ===
+2
+=== TRINITY START 14:52:50 ===
+Trinity 2023.01  Dave Jones <davej@codemonkey.org.uk>
+shm:0x72519cf33000-0x7251a9b2fd00 (4 pages)
+[main] Done parsing arguments.
+[    8.980111] random: crng init done
+[main] Initial random seed: 2480418236
+Marking all syscalls as enabled.
+[main] Disabling syscalls marked as disabled by command line options
+[main] Marked 64-bit syscall reboot (169) as deactivated.
+[main] Marked 32-bit syscall reboot (88) as deactivated.
+[main] 32-bit syscalls: 442 enabled, 2 disabled.  64-bit syscalls: 361 enabled, 90 disabled.
+DANGER: RUNNING AS ROOT.
+Unless you are running in a virtual machine, this could cause serious problems such as overwriting CMOS
+or similar which could potentially make this machine unbootable without a firmware reset.
+You might want to check out running with --dropprivs (currently experimental).
+
+ctrl-c now unless you really know what you are doing.
+Continuing in 10 seconds.Continuing in 9 seconds.Continuing in 8 seconds.Continuing in 7 seconds.Continuing in 6 seconds.Continuing in 5 seconds.Continuing in 4 seconds.Continuing in 3 seconds.Continuing in 2 seconds.Continuing in 1 seconds.[main] Using pid_max = 32768
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] futex: 0 owner:0 global:1
+[main] Reserved/initialized 20 futexes.
+[main] sysv_shm: id:0 size:4096 flags:7b0 ptr:(nil) global:1
+[main] sysv_shm: id:1 size:36864 flags:17b0 ptr:(nil) global:1
+[main] sysv_shm: id:2 size:12288 flags:54001fb0 ptr:(nil) global:1
+[main] Couldn't find socket cachefile. Regenerating.
+[   19.042698] UDPLite: UDP-Lite is deprecated and scheduled to be removed in 2025, please contact the netdev mailing list
+[   19.048154] trinity-main uses obsolete (PF_INET,SOCK_PACKET)
+[   19.062734] UDPLite6: UDP-Lite is deprecated and scheduled to be removed in 2025, please contact the netdev mailing list
+[main] created 76 sockets
+[main] Generating file descriptors
+[main] Added 54 filenames from /dev
+[main] Added 21302 filenames from /proc
+[main] Added 23521 filenames from /sys
+[main] Enabled 14/14 fd providers. initialized:14.
+[main] Error opening tracing_on : No such file or directory
+[child3:267] uselib (86:[32BIT]) returned ENOSYS, marking as inactive.
+[child3:[   19.526331] VFS: Warning: trinity-c3 using old stat() call. Recompile your binary.
+267] lookup_dcookie (212) returned ENOSYS, marking as inactive.
+[child3:267] sysctl (156) returned ENOSYS, marking as inactive.[   19.538023] mmap: trinity-c3 (267) uses deprecated remap_file_pages() syscall. See Documentation/mm/remap_file_pages.rst.
+
+[   20.508524] traps: trinity-c0[264] trap divide error ip:6415213c6470 sp:7ffd39494850 error:0 in trinity[3c470,6415213af000+1d000]
+[child1:265] uselib (134) returned ENOSYS, marking as inactive.
+[   20.519544] traps: trinity-c2[266] trap divide error ip:6415213c6470 sp:7ffd39494850 error:0 in trinity[3c470,6415213af000+1d000]
+[   20.530634] traps: trinity-c1[265] trap divide error ip:6415213c6470 sp:7ffd39494850 error:0 in trinity[3c470,6415213af000+1d000]
+[child1:279] nfsservctl (180) returned ENOSYS, marking as inactive.
+[child2:277] shmdt (392:[32BIT]) returned ENOSYS, marking as inactive.
+[   21.561984] trinity-c0(272): Attempt to set a LOCK_MAND lock via flock(2). This support has been removed and the request ignored.
+[child3:267] quotactl_fd (443) returned ENOSYS, marking as inactive.
+[   21.594636] traps: trinity-c0[272] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   21.598274] Invalid ELF header magic: != ELF
+[child1:293] nfsservctl (169:[32BIT]) returned ENOSYS, marking as inactive.
+[   21.661643] traps: trinity-c1[293] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   22.704416] Zero length message leads to an empty skb
+[   22.710787] traps: trinity-c1[295] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   22.739256] audit: type=1326 audit(4294967297.199:2): auid=4294967295 uid=0 gid=1633771873 ses=4294967295 subj=unconfined pid=300 comm="trinity-c1" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[child2:277] lookup_dcookie (253:[32BIT]) returned ENOSYS, marking as inactive.
+[   23.588702] traps: trinity-c2[277] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   23.598160] raw_sendmsg: trinity-c2 forgot to set AF_INET. Fix it!
+[child0:288] vm86 (166:[32BIT]) returned ENOSYS, marking as inactive.
+[child0:288] semget (387:[32BIT]) returned ENOSYS, marking as inactive.
+[child2:305] shm[   24.670518] traps: trinity-c2[305] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+at (391:[32BIT]) returned ENOSYS, marking as inactive.
+[   25.701268] traps: trinity-c0[288] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   25.721993] traps: trinity-c0[315] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   26.687393] traps: trinity-c2[313] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   26.751645] traps: trinity-c0[317] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   26.766724] VFS: Warning: trinity-c0 using old stat() call. Recompile your binary.
+[child0:326] sysctl (149:[32BIT]) returned ENOSYS, marking as inactive.
+[   26.781753] traps: trinity-c0[326] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.794016] traps: trinity-c2[319] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.833260] traps: trinity-c2[331] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.844770] traps: trinity-c2[334] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.850539] traps: trinity-c0[329] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.861900] Invalid ELF header magic: != ELF
+[   27.879501] traps: trinity-c2[335] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   27.952737] Invalid ELF header magic: != ELF
+[child2:340] move_mount (422:[32BIT]) returned ENOSYS, marking as inactive.
+[   30.936609] VFS: Warning: trinity-c0 using old stat() call. Recompile your binary.
+[   30.977466] traps: trinity-c0[355] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[child0:356] shmget (389:[32BIT]) returned ENOSYS, marking as inactive.
+[child0:356] shmctl (390:[32BIT]) retur[   31.000790] Unable to find swap-space signature
+ned ENOSYS, marking as inactive.
+[   31.011234] traps: trinity-c0[356] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   34.083501] VFS: Warning: trinity-c0 using old stat() call. Recompile your binary.
+[   35.093297] traps: trinity-c0[357] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   37.129394] traps: trinity-c0[367] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   37.178303] traps: trinity-c0[372] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   37.190389] traps: trinity-c0[373] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[child3:377] vm86old (113:[32BIT]) returned ENOSYS, marking as inactive.[   53.220302] =======================================================
+[   53.220302] WARNING: The mand mount option has been deprecated and
+[   53.220302]          and is ignored by this kernel. Remove the mand
+[   53.220302]          option from the mount to silence this warning.
+[   53.220302] =======================================================
+
+[   54.248692] traps: trinity-c1[376] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[child3:377] bdflush (134:[32BIT]) returned ENOSYS, marking as inactive.
+[   54.289871] traps: trinity-c3[377] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   56.375372] traps: trinity-c3[385] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   59.388630] traps: trinity-c1[399] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   61.425398] traps: trinity-c1[402] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[main] 10137 iterations. [F:7557 S:2500 HI:768]
+[   63.481810] traps: trinity-c3[388] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   63.493973] traps: trinity-c1[408] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   64.503963] audit: type=1326 audit(342.641:3): auid=4294967295 uid=4294967294 gid=1476932113 ses=4294967295 subj=unconfined pid=403 comm="trinity-c2" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[   64.554510] traps: trinity-c3[411] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   65.551963] VFS: Warning: trinity-c2 using old stat() call. Recompile your binary.
+[   67.584782] traps: trinity-c2[415] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   68.616761] traps: trinity-c2[421] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   68.644737] Invalid ELF header magic: != ELF
+[   68.666183] traps: trinity-c2[422] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   68.685123] Invalid ELF header magic: != ELF
+[   68.706323] traps: trinity-c2[426] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[child2:428] set[   69.772019] traps: trinity-c2[428] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+_mempolicy_home_node (443:[32BIT]) returned ENOSYS, marking as inactive.
+[   70.794466] traps: trinity-c2[432] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   70.813874] traps: trinity-c0[433] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   70.827484] Invalid ELF header magic: != ELF
+[   70.879667] traps: trinity-c0[436] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   70.900338] traps: trinity-c0[439] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   71.809017] traps: trinity-c2[435] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   71.823421] Invalid ELF header magic: != ELF
+[   71.826258] traps: trinity-c2[445] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   71.836361] traps: trinity-c2[446] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   71.889993] traps: trinity-c2[447] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   71.934824] Unable to find swap-space signature
+[   72.909784] traps: trinity-c2[451] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   74.949180] traps: trinity-c2[453] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   74.961546] traps: trinity-c2[455] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[child2:456] semctl (388:[32BIT]) returned ENOSYS, marking as inactive.
+[   77.001283] traps: trinity-c2[456] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   77.031613] traps: trinity-c2[460] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   77.049992] traps: trinity-c2[461] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   81.187420] traps: trinity-c2[462] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   81.200484] traps: trinity-c2[469] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   88.425339] traps: trinity-c2[482] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   93.473894] traps: trinity-c2[483] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   93.501786] futex_wake_op: trinity-c2 tries to shift op by 1944; fix this program
+[   93.505951] futex_wake_op: trinity-c2 tries to shift op by 1944; fix this program
+[   93.510371] traps: trinity-c2[486] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   93.522213] Invalid ELF header magic: != ELF
+[   97.565254] traps: trinity-c3[493] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[   97.573528] traps: trinity-c3[500] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   97.585979] traps: trinity-c3[501] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[   98.597951] traps: trinity-c1[485] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  103.812763] traps: trinity-c1[519] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  109.930810] traps: trinity-c1[534] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  109.972713] traps: trinity-c1[535] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  111.001519] traps: trinity-c1[538] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  111.026800] traps: trinity-c1[539] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[main] 20224 iterations. [F:15027 S:5022 HI:804]
+[  129.091918] traps: trinity-c3[542] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  130.129346] traps: trinity-c2[546] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  130.166819] traps: trinity-c2[550] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  130.202883] traps: trinity-c2[556] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  130.254652] traps: trinity-c2[557] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  131.300614] traps: trinity-c2[559] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  132.153173] traps: trinity-c3[544] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  132.251553] traps: trinity-c3[569] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  133.321167] traps: trinity-c0[574] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  135.486330] traps: trinity-c2[589] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  137.412017] traps: trinity-c0[578] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  137.432638] traps: trinity-c0[597] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  137.449397] traps: trinity-c0[599] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  137.458171] Unable to find swap-space signature
+[  139.476765] Invalid ELF header magic: != ELF
+[  139.480914] audit: type=1326 audit(1886221409.034:4): auid=4294967295 uid=2105110528 gid=172 ses=4294967295 subj=unconfined pid=602 comm="trinity-c0" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  139.500763] traps: trinity-c0[609] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  140.520829] traps: trinity-c1[615] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  140.532118] traps: trinity-c0[610] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  140.559390] traps: trinity-c0[618] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  140.563667] traps: trinity-c1[616] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  140.606308] traps: trinity-c1[623] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  141.666074] traps: trinity-c2[607] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  141.672304] traps: trinity-c1[626] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  142.684751] traps: trinity-c2[633] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  143.423528] traps: trinity-c3[593] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  143.749903] traps: trinity-c1[634] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  145.657323] show_signal: 3 callbacks suppressed
+[  145.657330] traps: trinity-c0[656] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  146.747544] traps: trinity-c2[664] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  147.847723] traps: trinity-c1[652] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  148.777545] Unable to find swap-space signature
+[  148.779507] Invalid ELF header magic: != ELF
+[  148.782653] traps: trinity-c2[665] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[main] 30458 iterations. [F:22565 S:7645 HI:804]
+[  152.953865] traps: trinity-c1[668] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  178.529215] traps: trinity-c0[683] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  179.565006] traps: trinity-c0[689] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  179.596144] audit: type=1326 audit(1886221449.150:5): auid=4294967295 uid=0 gid=312762368 ses=4294967295 subj=unconfined pid=690 comm="trinity-c0" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  179.649310] traps: trinity-c0[693] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  180.662156] Invalid ELF header magic: != ELF
+[  180.664272] Invalid ELF header magic: != ELF
+[  181.670209] traps: trinity-c2[699] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  181.680944] traps: trinity-c2[703] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  182.691639] traps: trinity-c0[702] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  182.718346] traps: trinity-c0[712] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  182.740825] traps: trinity-c0[715] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  183.763731] traps: trinity-c2[706] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  185.818319] traps: trinity-c1[719] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  185.830624] traps: trinity-c1[724] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  189.878283] traps: trinity-c2[720] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  189.930978] traps: trinity-c1[725] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  190.891738] traps: trinity-c2[735] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  190.923347] traps: trinity-c2[740] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  191.966955] Invalid ELF header magic: != ELF
+[  192.032701] traps: trinity-c1[737] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  192.965450] traps: trinity-c2[741] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  192.987929] traps: trinity-c2[747] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  194.017241] traps: trinity-c2[750] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  194.027389] traps: trinity-c2[755] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  194.186389] traps: trinity-c1[745] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  195.070486] Invalid ELF header magic: != ELF
+[  195.214543] traps: trinity-c1[762] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  196.092625] traps: trinity-c2[769] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  196.203749] traps: trinity-c2[771] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  196.213604] traps: trinity-c2[780] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  200.313128] traps: trinity-c2[791] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  200.313322] traps: trinity-c1[783] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  201.403328] traps: trinity-c2[798] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  202.434800] traps: trinity-c1[799] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  202.455028] traps: trinity-c2[813] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  203.546479] traps: trinity-c1[817] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  204.531715] audit: type=1326 audit(1886221473.336:6): auid=4294967295 uid=1294 gid=4294967294 ses=4294967295 subj=unconfined pid=821 comm="trinity-c2" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  204.576799] traps: trinity-c2[837] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  204.583407] traps: trinity-c3[838] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[main] 40594 iterations. [F:30111 S:10145 HI:804]
+[  205.591291] traps: trinity-c2[842] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  205.658434] traps: trinity-c2[845] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  205.738273] Invalid ELF header magic: != ELF
+[  206.681980] traps: trinity-c1[832] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  206.770683] traps: trinity-c2[862] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  208.757851] traps: trinity-c1[864] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  209.826735] traps: trinity-c2[866] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  209.909649] traps: trinity-c2[886] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  210.919637] traps: trinity-c1[879] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  211.044122] traps: trinity-c1[902] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  211.059401] traps: trinity-c1[904] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  211.067972] traps: trinity-c1[905] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  213.093661] traps: trinity-c1[906] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  214.120484] traps: trinity-c0[910] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  214.242196] traps: trinity-c1[908] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  215.136677] scsi_nl_rcv_msg: discarding partial skb
+[  215.176398] traps: trinity-c0[912] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  215.190006] traps: trinity-c0[917] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  215.228722] traps: trinity-c0[918] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  216.264997] traps: trinity-c0[923] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  217.031785] traps: trinity-c2[889] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  217.044302] Unable to find swap-space signature
+[  217.049314] Invalid ELF header magic: != ELF
+[  217.051934] Invalid ELF header magic: != ELF
+[  217.059935] traps: trinity-c2[931] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  217.085992] traps: trinity-c2[932] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  217.297599] audit: type=1326 audit(1886225582.101:7): auid=4294967295 uid=4096 gid=0 ses=4294967295 subj=unconfined pid=929 comm="trinity-c0" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  217.307172] traps: trinity-c0[935] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  218.140754] traps: trinity-c2[934] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  218.160700] Unable to find swap-space signature
+[  218.163996] Invalid ELF header magic: != ELF
+[  218.178709] traps: trinity-c2[938] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  219.344708] traps: trinity-c0[936] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  220.226332] traps: trinity-c2[941] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  221.276557] show_signal: 1 callbacks suppressed
+[  221.276565] traps: trinity-c2[946] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  223.400730] traps: trinity-c0[944] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  223.420942] traps: trinity-c0[956] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  224.381304] traps: trinity-c2[951] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  224.476061] traps: trinity-c0[957] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  226.597252] traps: trinity-c0[977] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  230.685945] traps: trinity-c0[981] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  233.784524] traps: trinity-c0[982] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[main] 50690 iterations. [F:37617 S:12660 HI:833]
+[  234.797414] traps: trinity-c0[987] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  234.845915] traps: trinity-c0[988] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  235.875783] traps: trinity-c3[990] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  235.889154] traps: trinity-c0[989] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  235.916772] traps: trinity-c3[992] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  239.967658] traps: trinity-c0[994] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  245.036540] traps: trinity-c1[1002] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  249.096424] traps: trinity-c1[1008] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  250.162760] traps: trinity-c1[1010] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  256.207481] audit: type=1326 audit(3772451211.237:8): auid=4294967295 uid=65527 gid=65290 ses=4294967295 subj=unconfined pid=1013 comm="trinity-c2" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  257.245323] traps: trinity-c2[1017] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  257.304535] traps: trinity-c2[1018] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  257.339802] traps: trinity-c2[1022] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  268.412885] traps: trinity-c3[1026] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  269.710484] audit: type=1326 audit(3772451224.740:9): auid=4294967295 uid=65534 gid=65528 ses=4294967295 subj=unconfined pid=1030 comm="trinity-c3" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  272.807390] traps: trinity-c0[1043] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  272.853574] audit: type=1326 audit(3772451227.883:10): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=1041 comm="trinity-c3" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  273.894733] traps: trinity-c0[1047] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  275.955509] traps: trinity-c0[1056] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  276.012457] traps: trinity-c0[1068] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  276.039210] traps: trinity-c0[1072] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  280.117661] traps: trinity-c3[1077] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.193655] traps: trinity-c3[1083] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.213688] traps: trinity-c3[1089] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.231931] traps: trinity-c3[1090] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  286.398962] traps: trinity-c3[1091] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  287.447252] traps: trinity-c3[1102] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  288.463777] Invalid ELF header magic: != ELF
+[  288.470561] Invalid ELF header magic: != ELF
+[  291.500462] traps: trinity-c2[1111] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  291.519279] traps: trinity-c2[1112] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  308.557001] traps: trinity-c0[1115] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+Terminated
+=== TRINITY EXIT 143 ===
+=== RESULTADOS INTERESANTES ===
+[    0.000000] Command line: console=ttyS0 panic=-1 oops=panic
+[    0.026050] Kernel command line: console=ttyS0 panic=-1 oops=panic
+[   53.220302] WARNING: The mand mount option has been deprecated and
+=== DMESG TAIL ===
+[  249.096424] traps: trinity-c1[1008] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  250.162760] traps: trinity-c1[1010] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  256.207481] audit: type=1326 audit(3772451211.237:8): auid=4294967295 uid=65527 gid=65290 ses=4294967295 subj=unconfined pid=1013 comm="trinity-c2" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  257.245323] traps: trinity-c2[1017] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  257.304535] traps: trinity-c2[1018] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  257.339802] traps: trinity-c2[1022] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  268.412885] traps: trinity-c3[1026] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  269.710484] audit: type=1326 audit(3772451224.740:9): auid=4294967295 uid=65534 gid=65528 ses=4294967295 subj=unconfined pid=1030 comm="trinity-c3" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  272.807390] traps: trinity-c0[1043] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  272.853574] audit: type=1326 audit(3772451227.883:10): auid=4294967295 uid=0 gid=0 ses=4294967295 subj=unconfined pid=1041 comm="trinity-c3" exe="/bin/trinity" sig=9 arch=c000003e syscall=8 compat=0 ip=0x72519e61426b code=0x0
+[  273.894733] traps: trinity-c0[1047] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  275.955509] traps: trinity-c0[1056] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  276.012457] traps: trinity-c0[1068] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  276.039210] traps: trinity-c0[1072] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  280.117661] traps: trinity-c3[1077] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.193655] traps: trinity-c3[1083] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.213688] traps: trinity-c3[1089] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  282.231931] traps: trinity-c3[1090] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  286.398962] traps: trinity-c3[1091] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  287.447252] traps: trinity-c3[1102] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  288.463777] Invalid ELF header magic: != ELF
+[  288.470561] Invalid ELF header magic: != ELF
+[  291.500462] traps: trinity-c2[1111] trap divide error ip:6415213c6470 sp:7ffd394946e0 error:0 in trinity[3c470,6415213af000+1d000]
+[  291.519279] traps: trinity-c2[1112] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+[  308.557001] traps: trinity-c0[1115] trap divide error ip:6415213c6470 sp:7ffd394946c0 error:0 in trinity[3c470,6415213af000+1d000]
+=== KTEST END ===
+[  308.788723] ACPI: PM: Preparing to enter system sleep state S5
+[  308.790309] reboot: Power down

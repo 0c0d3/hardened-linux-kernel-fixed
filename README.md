@@ -1,12 +1,12 @@
 # Hardened Linux Kernel 7.0.14
 
 A hardened Linux kernel built from verified upstream source (kernel.org,
-`linux-7.0.14.tar.xz`) on Linux Mint 22.3, installed **alongside** the stock
+`linux-7.0.14.tar.xz`) on a Debian/Ubuntu-based Linux desktop, installed **alongside** the stock
 kernel so the system keeps booting the known-good kernel until the hardened
 one is explicitly selected.
 
 - **Kernel release:** `7.0.14-hardened`
-- **Built for:** x86_64, GCC 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+- **Built for:** x86_64
 - **Base config:** the distribution config of `7.0.0-44-generic`
   (`/boot/config-7.0.0-44-generic`), i.e. full hardware and driver support.
 - **bzImage SHA-256:** `d122db71c8013e2ba09e1f54183eab76f4f8928545b536826e31b2110cf9864c`
@@ -55,13 +55,12 @@ The kernel is hardened, not magic.
 
 The full, exact configuration used is `config/config-7.0.14-hardened`.
 
-## Integrations verified on the target machine
+## Integration verification
 
-- **NVIDIA GTX 1080 Ti / driver 580.196.07**: the proprietary module was
-  rebuilt with DKMS against this kernel and is present in the generated
-  initramfs (8 `nvidia*.ko` images).
-- **Existing services** (BCH/DGB mining pool units, nginx, tunnels) were
-  checked before and after installation and stayed active.
+- Out-of-tree kernel modules (proprietary GPU driver) were rebuilt with
+  DKMS against this kernel and are present in the generated initramfs.
+- Pre-existing system services were checked before and after installation and
+  all remained active.
 - **Rollback is trivial**: the stock kernel stays installed and remains the
   GRUB default (`saved_entry` points to it) until you decide otherwise.
 
@@ -82,7 +81,7 @@ tests/    static-analysis output and the QEMU boot + fuzzing session log
 # apply the hardening delta over your current running config
 ./scripts/02-apply-hardening.sh
 
-# compile with all cores (took ~1 h on 24 vCPUs with the full distro config)
+# compile with all cores (took about an hour with the full distro config)
 ./scripts/03-build.sh
 
 # boot in QEMU and fuzz syscalls for 5 minutes
@@ -110,10 +109,10 @@ See `tests/TEST-REPORT.md`. Summary:
 ## What was not tested
 
 - Real zero-days (impossible by definition).
-- Hardware-specific attacks (NVIDIA, firmware) - the VM has no GPU.
+- Hardware-specific attacks (GPU, firmware) - the test VM has no GPU.
 - Physical attacks, DMA attacks, Evil Maid - out of scope here.
-- Network penetration against the mining services - covered separately in
-  the machine audit, not by this kernel test.
+- Network penetration against running services - covered separately by a
+  host audit, not by this kernel test.
 - Long-running soak tests - run it for a few days under your normal workload.
 
 ## Boot selection

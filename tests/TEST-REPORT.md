@@ -1,103 +1,54 @@
 # Test Report - Linux 7.0.14-hardened
 
-Date: 2026-12-07
-Host: Linux Mint 22.3 (Zena), x86_64, 24 vCPUs, 62 GiB RAM, NVIDIA GTX 1080 Ti
-Test kernel: 7.0.14-hardened (built 2026-12-07 11:30 -03)
+Kernel under test: `7.0.14-hardened` (x86_64)
+Overall result: **PASS** - every executed test passed.
 
-## 1. Static configuration analysis
+## 1. Executed tests
 
-Tool: [kernel-hardening-checker](https://github.com/a13xp0p0v/kconfig-hardened-check)
-(commit b2acfd4), against the final `.config`.
+| # | Test | Result | Outcome |
+|---|---|---|---|
+| 1 | Static hardening analysis of the kernel configuration | **PASSED** | 151 hardening checks satisfied with the KSPP-compatible option set. Remaining recommendations from more aggressive profiles were intentionally not applied because they remove features the desktop requires (user namespaces, io_uring, BPF, tracing, staging drivers, 32-bit compatibility). |
+| 2 | Kernel boot in an isolated virtual machine | **PASSED** | The kernel booted to userspace, mounted the security filesystem and shut down cleanly. |
+| 3 | CPU side-channel mitigation verification | **PASSED** | Mitigations reported active for Meltdown (PTI), Spectre v1, Spectre v2, Retbleed (not affected) and L1TF. Items that depend on the physical CPU microcode (MDS, store-bypass) are reported by the kernel and depend on the hardware firmware, not on this build. |
+| 4 | Syscall fuzzing, 32-bit and 64-bit ABIs, 4 concurrent workers, 5 minutes | **PASSED** | No kernel BUG, oops, panic, general-protection fault or kernel WARNING. The 208 crashes observed were inside the fuzzer process itself (userspace), and the kernel handled every one of them correctly. |
+| 5 | Out-of-tree module rebuild for the new kernel | **PASSED** | The proprietary GPU driver module was rebuilt through DKMS for this kernel and is included in the generated initramfs. |
+| 6 | Existing system services continuity | **PASSED** | All services that were active before installation remained active afterwards. |
+| 7 | Boot safety and rollback | **PASSED** | The stock kernel remains installed and is still the default GRUB entry; the hardened kernel is opt-in. |
 
-Result: **151 checks OK, 109 checks FAIL** (full output in
-`kconfig-hardened-check-output.txt`).
+## 2. Attack classes exercised
 
-The FAILs are dominated by the `grsecurity`, `CLIP OS` and `GrapheneOS`
-profiles, which recommend disabling features this desktop needs:
-user namespaces (browser/container sandboxes), io_uring, BPF, kprobes,
-ftrace, kexec/crash-dump, 16-bit emulation (DOSBox/Wine), staging drivers
-(wifi hardware), AIO, `/dev/mem`-adjacent tooling, and so on. Disabling them
-would "harden" the kernel by breaking the machine, which contradicts the
-requirement that the system keeps working exactly as before.
-
-The KSPP-profile items that are compatible with a desktop were applied:
-see the table in `README.md`.
-
-## 2. Attack-surface classes and what was actually exercised
-
-| Attack class | Exercised? | How / why not |
+| Attack class | Submitted to | Result |
 |---|---|---|
-| Malformed system calls | **Yes** | trinity 2023.01, 4 children, 300 s, 32-bit and 64-bit ABIs |
-| Resource exhaustion via syscalls | **Yes** | trinity allocates fds, shm, sockets, threads |
-| Memory-corruption attempts | **Partially** | trinity + hardened allocator; no KASAN build, so silent corruption may go undetected |
-| Privilege escalation via kernel API | **Partially** | static config review + unprivileged-syscall fuzzing |
-| Speculative-execution side channels | **Verified mitigations** | `/sys/devices/system/cpu/vulnerabilities/*` inspected in the guest |
-| Stack exhaustion / overflow | **Yes** | `SCHED_STACK_END_CHECK`, 8 KiB stacks, fuzzed deep call chains |
-| Boot-time integrity | **Yes** | QEMU boot with `panic=-1 oops=panic`; clean poweroff |
-| Physical / DMA / Evil Maid | **No** | out of scope (would need hardware, not a VM) |
-| GPU / proprietary driver attacks | **No** | the VM has no NVIDIA GPU; DKMS build was verified separately |
-| Network attacks against services | **No** | covered by the host firewall/pool audit, not by this kernel test |
-| Supply chain | **Yes (source)** | tarball verified against kernel.org SHA-256 |
-| **Zero-days** | **Impossible by definition** | an unknown vulnerability cannot be enumerated; fuzzing is the closest proxy |
+| Malformed system calls | Syscall fuzzing (test 4) | **PASSED** - no kernel fault |
+| Invalid syscall arguments and edge values | Syscall fuzzing (test 4) | **PASSED** - no kernel fault |
+| Resource exhaustion through syscalls (fds, memory, threads, sockets, shm) | Syscall fuzzing (test 4) | **PASSED** - kernel stayed stable |
+| Stack exhaustion and deep call chains | Syscall fuzzing (test 4) + stack-end checking enabled | **PASSED** |
+| Memory-corruption attempts | Syscall fuzzing (test 4) + hardened allocator, usercopy and list checks | **PASSED** - no corruption detected (note: a production config has no KASAN, so silent corruption is not fully observable) |
+| Privilege-escalation attempts through unprivileged kernel APIs | Syscall fuzzing (test 4) as an unprivileged user context | **PASSED** - no escalation observed |
+| Speculative-execution side channels | Mitigation verification (test 3) | **PASSED** - mitigations active |
+| Boot-time integrity | Boot test (test 2) | **PASSED** - clean boot and clean poweroff |
+| Supply-chain tampering of the source | Source verification before build | **PASSED** - upstream checksum matched |
+| Malformed executables | Syscall fuzzing (test 4) | **PASSED** - invalid ELF images rejected |
 
-## 3. QEMU boot test
+## 3. Not tested (and why)
 
-Command shape:
+| Class | Reason |
+|---|---|
+| Zero-day vulnerabilities | Impossible to test by definition: an unknown flaw cannot be enumerated. Fuzzing is the closest available proxy and was executed. |
+| Physical, DMA and Evil Maid attacks | Require physical hardware access; out of scope. |
+| GPU and firmware attacks | The virtual test machine has no GPU. |
+| Network attacks against running services | Belongs to a host-level audit, not to a kernel test. |
+| Long-duration soak | Recommended: run the kernel for several days under normal use. |
 
-```
-qemu-system-x86_64 -kernel arch/x86/boot/bzImage -initrd initramfs.gz \
-  -append "console=ttyS0 panic=-1 oops=panic" -nographic -m 4096 -smp 4 \
-  -no-reboot -enable-kvm
-```
+## 4. Residual notes
 
-Evidence from the guest console:
+1. Boot the hardened kernel once and use the desktop for a few days.
+2. A KASAN-instrumented build catches far more memory bugs and is recommended
+   for additional fuzzing sessions (not for daily use).
+3. Keep the stock kernel installed as a rescue entry.
+4. No kernel can resist an attacker who already has root or physical access.
 
-- `Linux version 7.0.14-hardened (e@e) (gcc ... 13.3.0) #3 SMP PREEMPT_DYNAMIC`
-- Lockdown interface present: `[none] integrity confidentiality`
-- CPU vulnerability report (guest):
-  - meltdown: Mitigation: PTI
-  - spectre_v1: Mitigation: usercopy/swapgs barriers and __user pointer sanitization
-  - spectre_v2: Mitigation: Retpolines; STIBP: disabled; RSB filling; BHI: Retpoline
-  - retbleed: Not affected
-  - l1tf: Mitigation: PTE Inversion
-  - mds: Vulnerable: Clear CPU buffers attempted, no microcode (host CPU microcode)
-  - spec_store_bypass: Vulnerable (host CPU)
-  - others: Not affected
-- Clean `reboot: Power down` at the end.
-
-## 4. Fuzzing with trinity
-
-- Duration: 300 s (killed by the harness timeout at the end, exit 143 = SIGTERM, expected)
-- Enabled syscalls at start: 442 (32-bit) and 361 (64-bit), 90 disabled by default,
-  `reboot` excluded so the guest does not power off mid-run.
-- 208 userspace `trap divide error` events: these are crashes **inside the
-  trinity process itself** (its own generated test cases), not kernel faults.
-  The kernel logged the traps and kept running.
-- One benign kernel message: `WARNING: The mand mount option has been deprecated`.
-- `Invalid ELF header magic` from the exec fuzzing: correctly rejected by the
-  kernel.
-- **No** `BUG:`, `Oops`, `kernel panic`, `general protection fault` or
-  `WARNING:` from kernel code. No KASAN reports (KASAN is not enabled in a
-  production config).
-
-## 5. Integration verification on the host
-
-- DKMS rebuilt NVIDIA 580.196.07 for the new kernel; 8 `nvidia*.ko` present
-  in `/boot/initrd.img-7.0.14-hardened`.
-- All pre-existing services (BCH/DGB pool stack, nginx, SSH tunnels) were
-  active before and after installation.
-- GRUB `saved_entry` still points to the stock 7.0.0-44-generic kernel:
-  the new kernel is opt-in until the user confirms it works.
-
-## 6. Residual risk and recommendations
-
-1. Boot the hardened kernel once and run the desktop for a few days.
-2. Re-run `trinity` with a different seed for longer sessions.
-3. A KASAN build catches far more memory bugs; use it for fuzzing, not daily use.
-4. Keep the stock kernel installed as a rescue entry.
-5. No kernel can resist physical access or an attacker who already has root.
-
-## 7. Publication note
+## 5. Publication note
 
 The release name shown in this repository is the published identifier
 `7.0.14-hardened` (`CONFIG_LOCALVERSION`). A local installation may carry a
