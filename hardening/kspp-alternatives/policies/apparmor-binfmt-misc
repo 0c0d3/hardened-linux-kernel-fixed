@@ -1,0 +1,34 @@
+# Ejemplo de reglas AppArmor para limitar binfmt_misc sin desactivar el módulo.
+#
+# Estrategia (alternatives.md, fila 14):
+#   - Los intérpretes legítimos (qemu-user para Docker, wine, mono) se registran
+#     una vez al arranque con systemd-binfmt (/usr/lib/binfmt.d/*.conf).
+#   - Después, los perfiles de apps no confiables y de contenedores no pueden
+#     escribir en register ni montar nuevas instancias de binfmt_misc.
+#
+# Incluir estas reglas en el perfil del navegador, del runtime de contenedores
+# o en un perfil común de apps no confiables. Verificar con aa-logprof.
+# Los nombres de perfil y de binarios son de ejemplo: ajustar.
+
+abi <abi/4.0>,
+#include <tunables/global>
+
+profile binfmt-register-deny flags=(attach_disconnected,mediate_deleted) {
+  # Denegar el registro ad-hoc de nuevos intérpretes.
+  deny /proc/sys/fs/binfmt_misc/register w,
+  deny /proc/sys/fs/binfmt_misc/*/register w,
+  deny /proc/sys/fs/binfmt_misc/status w,
+
+  # Denegar montar nuevas instancias de binfmt_misc (p. ej. en un userns).
+  # Si el perfil necesita montar otra cosa, reemplazar por la regla mount
+  # específica en lugar de esta denegación genérica.
+  deny mount,
+
+  # Permitir ejecutar los intérpretes ya registrados.
+  /usr/bin/qemu-* ix,
+  /usr/lib/wine/** ix,
+
+  # Resto de permisos de la app (plantilla).
+  /usr/bin/** ix,
+  /usr/lib/** mr,
+}

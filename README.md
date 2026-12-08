@@ -13,6 +13,24 @@ one is explicitly selected.
 - **MIT License** for this repository's scripts and documentation (the Linux
   kernel source itself is GPL-2.0; see `NOTICE`).
 
+## Licensing and third-party components
+
+This repository contains only the project's own scripts, configuration and
+documentation, released under the MIT License. It does **not** redistribute
+the Linux kernel source (GPL-2.0, fetched from kernel.org) or any proprietary
+driver.
+
+The host uses the proprietary **NVIDIA** driver for daily work. That driver is
+closed source, governed by NVIDIA's license, and is **not included or
+redistributed** in this repository. It is installed separately from NVIDIA or
+distribution packages and remains under NVIDIA's terms. Each third-party
+component keeps its own license; nothing here relicenses it.
+
+Security handling for that driver is version-based: when a declared CVE
+affects the installed driver, the remediation is to update to the driver
+version that contains the fix. The repository records the required versions
+and the CVE evidence, never the proprietary driver code or binaries.
+
 ## Honest scope: what "impenetrable" means here
 
 No kernel is impenetrable. A claim of zero-day resistance cannot be tested:
@@ -57,8 +75,9 @@ The full, exact configuration used is `config/config-7.0.14-hardened`.
 
 ## Integration verification
 
-- Out-of-tree kernel modules (proprietary GPU driver) were rebuilt with
-  DKMS against this kernel and are present in the generated initramfs.
+- Out-of-tree kernel modules (the locally installed proprietary GPU driver,
+  not redistributed here) were rebuilt with DKMS against this kernel and are
+  present in the generated initramfs.
 - Pre-existing system services were checked before and after installation and
   all remained active.
 - **Rollback is trivial**: the stock kernel stays installed and remains the

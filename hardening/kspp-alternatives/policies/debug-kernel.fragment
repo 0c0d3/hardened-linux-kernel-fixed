@@ -1,0 +1,34 @@
+# Fragmento de configuración SOLO para un kernel de depuración en VM.
+#
+# NO mergear en config/config-7.0.14-hardened ni en el kernel de uso diario:
+# estas opciones tienen overhead y pueden convertir bugs de drivers en panics.
+# Uso previsto: segundo build + harness hardening/vm-boot-test/ para reproducir
+# los ítems de instrumentación (alternatives.md, filas 1, 4, 5, 8, 9 y 10).
+#
+#   cp config/config-7.0.14-hardened /ruta/linux-7.0.14/.config
+#   scripts/kconfig/merge_config.sh -m .config policies/debug-kernel.fragment
+#   make olddefconfig && make -j"$(nproc)"
+#   hardening/vm-boot-test/run-vm-test.sh /ruta/al/vmlinuz
+#
+# Nunca instalar este kernel como predeterminado.
+
+CONFIG_DEBUG_KERNEL=y
+CONFIG_DEBUG_VIRTUAL=y
+CONFIG_DEBUG_SG=y
+CONFIG_DEBUG_NOTIFIERS=y
+CONFIG_PAGE_TABLE_CHECK=y
+CONFIG_PAGE_TABLE_CHECK_ENFORCED=y
+CONFIG_DEBUG_WX=y
+
+# UBSAN en modo trap para CI/fuzzing. Exige UBSAN_ENUM=n.
+CONFIG_UBSAN=y
+CONFIG_UBSAN_TRAP=y
+# CONFIG_UBSAN_ENUM is not set
+
+# KASAN para el kernel de prueba (lento, solo VM).
+CONFIG_KASAN=y
+CONFIG_KASAN_GENERIC=y
+
+# KFENCE es opcional y redundante si ya hay KASAN; se deja apagado.
+# CONFIG_KFENCE=y
+# CONFIG_KFENCE_SAMPLE_INTERVAL=100

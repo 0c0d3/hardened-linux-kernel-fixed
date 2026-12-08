@@ -9,6 +9,10 @@ hardened build of the Linux kernel.
   availability, notices).
 - The scripts, configuration deltas and documentation authored in this
   repository are licensed under the MIT License (see LICENSE).
+- Proprietary third-party drivers are not distributed with this repository.
+  The host uses the proprietary NVIDIA kernel driver for daily work; it is
+  closed source, licensed by NVIDIA, installed separately, and remains under
+  NVIDIA's terms. Every third-party component keeps its own license.
 
 The upstream source used was linux-7.0.14.tar.xz from
 https://cdn.kernel.org/pub/linux/kernel/v7.x/ with SHA-256

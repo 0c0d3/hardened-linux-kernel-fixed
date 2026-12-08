@@ -7,3 +7,11 @@ ktest/
 vmlinux
 bzImage
 !tests/qemu-boot-and-trinity-session.log
+
+# hardening heavy artifacts (raw NVD dumps, VM kernels/initramfs, staging)
+hardening/**/nvd-*.json
+hardening/**/nvd-chunk-*.json
+hardening/**/work/
+hardening/**/logs/
+hardening/**/*.cpio.gz
+hardening/**/*.tar.xz

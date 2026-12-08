@@ -1,0 +1,10 @@
+initramfs written: /home/e/Documentos/Proyecto predeterminado/hardened-linux-kernel/hardening/vm-boot-test/repeat3/work/initramfs.cpio.gz (1,1M)
+kernel:    /boot/vmlinuz-7.0.14-opencode-hardened
+initramfs: /home/e/Documentos/Proyecto predeterminado/hardened-linux-kernel/hardening/vm-boot-test/repeat3/work/initramfs.cpio.gz
+accel:     -enable-kvm -cpu host
+log:       /home/e/Documentos/Proyecto predeterminado/hardened-linux-kernel/hardening/vm-boot-test/repeat3/run2-vm.log
+timeout:   120s
+
+PASS: kernel booted to userspace
+VM-BOOT-OK Linux (none) 7.0.14-opencode-hardened #3 SMP PREEMPT_DYNAMIC Mon Dec  7 11:30:03 -03 2026 x86_64 GNU/Linux
+log: /home/e/Documentos/Proyecto predeterminado/hardened-linux-kernel/hardening/vm-boot-test/repeat3/run2-vm.log

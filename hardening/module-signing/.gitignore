@@ -1,0 +1,4 @@
+# Private signing keys must never be committed.
+keys/
+*.pem
+*.key
